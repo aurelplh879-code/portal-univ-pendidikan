@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Perangkat Ajar (Mobile) — Panel Admin UP Nusantara</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2A4A',
+        'on-primary': '#FFFFFF',
+        'secondary': '#1D4E89',
+        'on-secondary': '#FFFFFF',
+        'accent': '#D97706',
+        'on-accent': '#0F172A',
+        'accent-soft': '#FEF3C7',
+        'on-accent-soft': '#92400E',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F8FAFC',
+        'on-surface-subtle': '#475569',
+        'surface-container': '#F1F5F9',
+        'on-surface-container': '#0F172A',
+        'border': '#E2E8F0',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'text-primary': '#0F172A',
+        'text-muted': '#475569',
+        'status-published': '#DCFCE7',
+        'on-status-published': '#166534',
+        'status-draft': '#F1F5F9',
+        'on-status-draft': '#475569',
+        'badge-pdf': '#FEE2E2',
+        'on-badge-pdf': '#991B1B',
+        'badge-docx': '#DBEAFE',
+        'on-badge-docx': '#1E40AF',
+        'badge-pptx': '#FFEDD5',
+        'on-badge-pptx': '#9A3412',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-mobile': '40px',
+        'page-desktop': '32px',
+        'page-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-subtle text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-surface-subtle overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Top Bar (Shell Parity) -->
+    <header class="sticky top-0 z-40 bg-primary text-on-primary border-b border-secondary">
+      <div class="px-page-mobile h-16 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="admin-menu-toggle" type="button" aria-label="Buka menu admin" aria-expanded="false" aria-controls="admin-mobile-drawer" class="inline-flex items-center justify-center w-11 h-11 rounded bg-secondary text-on-secondary shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary leading-tight">Panel Admin</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary opacity-75">UP Nusantara</span>
+          </div>
+        </div>
+
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-accent-soft text-on-accent-soft font-label text-label-sm shrink-0">Editor</span>
+      </div>
+
+      <aside id="admin-mobile-drawer" hidden class="bg-primary text-on-primary border-t border-secondary px-page-mobile py-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-on-primary opacity-60 uppercase">Utama</span>
+          <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" class="flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm rounded text-on-primary opacity-85 font-label text-label-lg">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-on-primary opacity-60 uppercase">Konten &amp; Akademik</span>
+          <a href="#berita" class="flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm rounded text-on-primary opacity-85 font-label text-label-lg">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">article</span>
+            <span>Berita</span>
+          </a>
+          <a href="#pengumuman" class="flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm rounded text-on-primary opacity-85 font-label text-label-lg">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">campaign</span>
+            <span>Pengumuman</span>
+          </a>
+          <a href="AdminPerangkatAjarMobile.html" class="flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-body-md text-accent" aria-hidden="true">folder_open</span>
+            <span>Perangkat Ajar</span>
+          </a>
+          <a href="#prodi" class="flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm rounded text-on-primary opacity-85 font-label text-label-lg">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">menu_book</span>
+            <span>Program Studi</span>
+          </a>
+          <a href="#fasilitas" class="flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm rounded text-on-primary opacity-85 font-label text-label-lg">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">apartment</span>
+            <span>Fasilitas</span>
+          </a>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-label text-label-sm text-on-primary opacity-60 uppercase">Sistem</span>
+          <a href="#profil" class="flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm rounded text-on-primary opacity-85 font-label text-label-lg">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">settings</span>
+            <span>Pengaturan Profil</span>
+          </a>
+          <a href="#pengguna" class="flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm rounded text-on-primary opacity-85 font-label text-label-lg">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">group</span>
+            <span>Manajemen Pengguna</span>
+          </a>
+        </div>
+      </aside>
+    </header>
+
+    <main class="flex-1 px-page-mobile py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Header + Primary Action -->
+      <div class="flex flex-col gap-gutter-sm">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-primary">Kelola Perangkat Ajar</h1>
+        <a href="#form-perangkat-mobile" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded bg-primary text-on-primary font-label text-label-lg">
+          + Tambah Perangkat Ajar
+        </a>
+      </div>
+
+      <!-- Filter Bar -->
+      <section class="bg-surface border border-border rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="relative">
+          <span class="material-symbols-outlined text-body-md text-on-surface-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Cari judul atau mata kuliah..." class="w-full min-h-[44px] pl-10 pr-gutter-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button type="button" class="min-h-[44px] rounded bg-primary text-on-primary font-label text-label-md">Semua</button>
+          <button type="button" class="min-h-[44px] rounded border border-border bg-surface text-on-surface-subtle font-label text-label-md">Published</button>
+          <button type="button" class="min-h-[44px] rounded border border-border bg-surface text-on-surface-subtle font-label text-label-md">Draft</button>
+        </div>
+      </section>
+
+      <!-- Responsive Table Container with Stacked Action Buttons for 360px Mobile -->
+      <section class="bg-surface border border-border rounded-md overflow-hidden">
+        <div class="w-full overflow-x-auto">
+          <table class="w-full min-w-[540px] text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-subtle border-b border-border font-label text-label-md text-on-surface-subtle">
+                <th scope="col" class="py-gutter-sm px-gutter-md">Perangkat Ajar</th>
+                <th scope="col" class="py-gutter-sm px-gutter-sm">Berkas</th>
+                <th scope="col" class="py-gutter-sm px-gutter-sm text-right">Unduhan</th>
+                <th scope="col" class="py-gutter-sm px-gutter-sm">Status</th>
+                <th scope="col" class="py-gutter-sm px-gutter-md text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border font-body text-body-sm">
+              <tr>
+                <td class="py-gutter-sm px-gutter-md">
+                  <p class="font-medium text-on-surface">RPS Strategi Belajar Mengajar Abad 21</p>
+                  <p class="text-label-md text-on-surface-subtle">Pedagogik Modern • PGSD</p>
+                </td>
+                <td class="py-gutter-sm px-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-badge-pdf text-on-badge-pdf font-label text-label-sm tabular-nums whitespace-nowrap">PDF • 2.4 MB</span>
+                </td>
+                <td class="py-gutter-sm px-gutter-sm text-right tabular-nums text-on-surface whitespace-nowrap">312</td>
+                <td class="py-gutter-sm px-gutter-sm">
+                  <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full bg-status-published text-on-status-published font-label text-label-sm whitespace-nowrap">
+                    <span class="w-1.5 h-1.5 rounded-full bg-on-status-published" aria-hidden="true"></span>
+                    Published
+                  </span>
+                </td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <button type="button" class="w-full min-h-[36px] px-gutter-sm rounded border border-border bg-surface text-primary font-label text-label-md">Edit</button>
+                    <button type="button" class="w-full min-h-[36px] px-gutter-sm rounded border border-border bg-surface text-on-badge-pdf font-label text-label-md">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="py-gutter-sm px-gutter-md">
+                  <p class="font-medium text-on-surface">Modul Praktikum Struktur Data &amp; Algoritma</p>
+                  <p class="text-label-md text-on-surface-subtle">Algoritma • Pendidikan Informatika</p>
+                </td>
+                <td class="py-gutter-sm px-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-badge-docx text-on-badge-docx font-label text-label-sm tabular-nums whitespace-nowrap">DOCX • 3.8 MB</span>
+                </td>
+                <td class="py-gutter-sm px-gutter-sm text-right tabular-nums text-on-surface whitespace-nowrap">428</td>
+                <td class="py-gutter-sm px-gutter-sm">
+                  <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full bg-status-published text-on-status-published font-label text-label-sm whitespace-nowrap">
+                    <span class="w-1.5 h-1.5 rounded-full bg-on-status-published" aria-hidden="true"></span>
+                    Published
+                  </span>
+                </td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <button type="button" class="w-full min-h-[36px] px-gutter-sm rounded border border-border bg-surface text-primary font-label text-label-md">Edit</button>
+                    <button type="button" class="w-full min-h-[36px] px-gutter-sm rounded border border-border bg-surface text-on-badge-pdf font-label text-label-md">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="py-gutter-sm px-gutter-md">
+                  <p class="font-medium text-on-surface">Visualisasi Kalkulus Diferensial di Kelas</p>
+                  <p class="text-label-md text-on-surface-subtle">Kalkulus Lanjut • Pendidikan Matematika</p>
+                </td>
+                <td class="py-gutter-sm px-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-badge-pptx text-on-badge-pptx font-label text-label-sm tabular-nums whitespace-nowrap">PPTX • 5.1 MB</span>
+                </td>
+                <td class="py-gutter-sm px-gutter-sm text-right tabular-nums text-on-surface whitespace-nowrap">194</td>
+                <td class="py-gutter-sm px-gutter-sm">
+                  <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full bg-status-draft text-on-status-draft font-label text-label-sm whitespace-nowrap">
+                    <span class="w-1.5 h-1.5 rounded-full bg-on-status-draft" aria-hidden="true"></span>
+                    Draft
+                  </span>
+                </td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <button type="button" class="w-full min-h-[36px] px-gutter-sm rounded border border-border bg-surface text-primary font-label text-label-md">Edit</button>
+                    <button type="button" class="w-full min-h-[36px] px-gutter-sm rounded border border-border bg-surface text-on-badge-pdf font-label text-label-md">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Mobile Form View -->
+      <section id="form-perangkat-mobile" class="bg-surface border border-border rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary border-b border-border pb-gutter-sm">Form Tambah / Edit Perangkat Ajar</h2>
+
+        <form class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="m-judul" class="font-label text-label-md text-on-surface">Judul Perangkat Ajar</label>
+            <input id="m-judul" type="text" placeholder="Contoh: RPS Algoritma &amp; Pemrograman" class="w-full min-h-[44px] px-gutter-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="m-prodi" class="font-label text-label-md text-on-surface">Program Studi</label>
+            <select id="m-prodi" class="w-full min-h-[44px] px-gutter-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+              <option>Pendidikan Informatika</option>
+              <option>PGSD</option>
+              <option>Pendidikan Matematika</option>
+              <option>Pendidikan Bahasa Inggris</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="m-jenis" class="font-label text-label-md text-on-surface">Jenis Perangkat</label>
+            <select id="m-jenis" class="w-full min-h-[44px] px-gutter-sm rounded border border-border bg-surface text-on-surface font-body text-body-sm">
+              <option>RPS</option>
+              <option>Modul Ajar</option>
+              <option>Bahan Tayang</option>
+              <option>LKPD</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Unggah Berkas</span>
+            <div class="border-2 border-dashed border-outline rounded-md bg-surface-subtle p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">cloud_upload</span>
+              <p class="font-title text-title-md text-on-surface">Pilih berkas perangkat ajar</p>
+              <p class="font-body text-body-sm text-on-surface-subtle text-balance">Format: PDF, DOCX, PPTX, ZIP (Maks. 10 MB)</p>
+              <button type="button" class="mt-gutter-xs min-h-[44px] px-gutter-md rounded border border-border bg-surface text-primary font-label text-label-md">Pilih Berkas</button>
+            </div>
+          </div>
+
+          <button type="submit" class="mt-gutter-xs w-full min-h-[44px] rounded bg-accent text-on-accent font-label text-label-lg">Simpan Perangkat Ajar</button>
+        </form>
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('admin-menu-toggle');
+      var drawer = document.getElementById('admin-mobile-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
