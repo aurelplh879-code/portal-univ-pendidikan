@@ -9,7 +9,7 @@ dan template env di `.env.example`.
 
 | File | Fungsi |
 | --- | --- |
-| `vercel.json` | Runtime `vercel-php@0.7.4` (PHP 8.3), build `npm run build`, output `public`, rewrite non-aset ke `/api/index.php`. |
+| `vercel.json` | Runtime `vercel-php@0.8.0` (PHP 8.4), build `npm run build`, output `public`, `routes` eksplisit untuk aset statis (`/build`, `/images`, `favicon.ico`, `robots.txt`) dan semua rute lain (termasuk `/`) ke `/api/index.php`. |
 | `api/index.php` | Entrypoint serverless Laravel; membuat `/tmp/views` untuk compiled Blade. |
 | `.vercelignore` | Menghindari upload `.env`, `vendor`, `node_modules`, `tests`, log. |
 | `bootstrap/app.php` | `trustProxies(at: '*')` agar HTTPS Vercel dikenali Laravel. |
