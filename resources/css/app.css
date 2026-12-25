@@ -6,6 +6,58 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Segoe UI', sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-headline: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-title: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    --color-primary: #0f2a4a;
+    --color-on-primary: #ffffff;
+    --color-secondary: #1d4e89;
+    --color-on-secondary: #ffffff;
+    --color-accent: #d97706;
+    --color-on-accent: #0f172a;
+    --color-accent-soft: #fef3c7;
+    --color-on-accent-soft: #92400e;
+    --color-surface: #ffffff;
+    --color-on-surface: #0f172a;
+    --color-surface-subtle: #f8fafc;
+    --color-on-surface-subtle: #475569;
+    --color-surface-container: #f1f5f9;
+    --color-on-surface-container: #0f172a;
+    --color-border: #e2e8f0;
+    --color-outline: #cbd5e1;
+    --color-status-published: #dcfce7;
+    --color-on-status-published: #166534;
+    --color-status-draft: #f1f5f9;
+    --color-on-status-draft: #475569;
+    --color-badge-pdf: #fee2e2;
+    --color-on-badge-pdf: #991b1b;
+    --color-badge-docx: #dbeafe;
+    --color-on-badge-docx: #1e40af;
+    --color-badge-pptx: #ffedd5;
+    --color-on-badge-pptx: #9a3412;
+    --color-badge-zip: #ede9fe;
+    --color-on-badge-zip: #5b21b6;
+}
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-surface font-sans text-on-surface antialiased;
+    }
+
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        font-size: 1.25rem;
+        line-height: 1;
+        user-select: none;
+    }
 }
