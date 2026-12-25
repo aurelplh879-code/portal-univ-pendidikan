@@ -19,17 +19,39 @@ define('LARAVEL_START', microtime(true));
 $tmpRoot = is_writable('/tmp') ? '/tmp' : rtrim(sys_get_temp_dir(), '/\\');
 $tmpCacheDir = "{$tmpRoot}/bootstrap/cache";
 $tmpStorageDir = "{$tmpRoot}/storage";
-$compiledViews = getenv('VIEW_COMPILED_PATH') ?: "{$tmpStorageDir}/framework/views";
+
+$configuredViews = getenv('VIEW_COMPILED_PATH');
+$compiledViews = (is_string($configuredViews)
+    && str_starts_with($configuredViews, $tmpRoot.DIRECTORY_SEPARATOR)
+    && ! str_contains($configuredViews, '..'))
+    ? rtrim($configuredViews, '/\\')
+    : "{$tmpStorageDir}/framework/views";
 
 foreach ([
     $tmpCacheDir,
     $compiledViews,
     "{$tmpStorageDir}/framework/cache/data",
     "{$tmpStorageDir}/framework/sessions",
+    "{$tmpStorageDir}/app/public",
+    "{$tmpStorageDir}/app/private",
     "{$tmpStorageDir}/logs",
 ] as $dir) {
-    if (! is_dir($dir)) {
-        mkdir($dir, 0777, true);
+    if (! is_dir($dir) && ! @mkdir($dir, 0777, true) && ! is_dir($dir)) {
+        throw new RuntimeException("Unable to create writable serverless directory: {$dir}");
+    }
+}
+
+// Fallback aman Vercel jika env belum di-set di scope Preview/Production.
+foreach ([
+    'LOG_CHANNEL' => 'stderr',
+    'QUEUE_CONNECTION' => 'sync',
+] as $key => $default) {
+    $current = $_ENV[$key] ?? $_SERVER[$key] ?? getenv($key);
+
+    if ($current === false || $current === null || $current === '') {
+        putenv("{$key}={$default}");
+        $_ENV[$key] = $default;
+        $_SERVER[$key] = $default;
     }
 }
 
