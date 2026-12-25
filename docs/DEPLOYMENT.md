@@ -9,7 +9,7 @@ dan template env di `.env.example`.
 
 | File | Fungsi |
 | --- | --- |
-| `vercel.json` | Runtime `vercel-php@0.8.0` (PHP 8.4), build `npm run build`, output `public`, `routes` eksplisit untuk aset statis (`/build`, `/images`, `favicon.ico`, `robots.txt`) dan semua rute lain (termasuk `/`) ke `/api/index.php`. |
+| `vercel.json` | Runtime `vercel-php@0.8.0` (PHP 8.4), `"fluid": false` (wajib; Fluid Node bootstrap gagal memuat `launcher.launcher`), build `npm run build`, output `public`, `routes` eksplisit untuk aset statis (`/build`, `/images`, `favicon.ico`, `robots.txt`) dan semua rute lain (termasuk `/`) ke `/api/index.php`. |
 | `api/index.php` | Entrypoint serverless Laravel; mengarahkan `bootstrap/cache` (`APP_*_CACHE`), `VIEW_COMPILED_PATH`, dan `storage` ke `/tmp`, membuat direktori fallback, serta memakai default `LOG_CHANNEL=stderr` dan `QUEUE_CONNECTION=sync` saat env kosong. |
 | `.vercelignore` | Menghindari upload `.env*`, `vendor`, `node_modules`, `tests`, log, `/bootstrap/cache/*.php`, dan `public/hot`. |
 | `bootstrap/app.php` | `trustProxies(at: '*')` agar HTTPS Vercel dikenali Laravel. |
@@ -110,6 +110,7 @@ Jangan jalankan `DatabaseSeeder` di produksi karena berisi akun demo dan passwor
 
 ## 6. Batasan penting
 
+- **Fluid Compute wajib nonaktif** (`"fluid": false` di `vercel.json`; pastikan juga Settings → Functions → Fluid Compute off). Tanpa ini, Vercel memakai bootstrap Node `/opt/rust/nodejs.js` yang mengimpor `launcher.launcher` sebagai path file literal dan semua request 500 dengan `ERR_MODULE_NOT_FOUND: Cannot find module '/var/task/launcher.launcher'`. Ini bug runtime `vercel-php` ([vercel-community/php#650](https://github.com/vercel-community/php/issues/650)), bukan masalah env atau kode Laravel.
 - **Request body Vercel Functions maksimal 4,5 MB**, sedangkan validasi file sudah diturunkan ke `max:4096` (4 MB) dan `api/php.ini` membatasi `upload_max_filesize=4M` / `post_max_size=5M`. File > 4 MB ditolak validasi Laravel; body > 4,5 MB ditolak platform Vercel sebelum mencapai Laravel.
 - Filesystem Vercel read-only. Semua upload wajib ke Supabase (`UPLOADS_DISK=s3`); `storage:link` dan disk lokal tidak dipakai di produksi.
 - Tidak ada queue worker persisten di Vercel; gunakan `QUEUE_CONNECTION=sync` atau cron eksternal.
