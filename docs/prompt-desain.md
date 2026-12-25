@@ -73,7 +73,7 @@ Dokumen ini memuat panduan identitas visual, prompt terstruktur untuk **Google S
 >
 > **Provide two key admin screens:**
 > 1. **Dashboard Admin:** Fixed left sidebar (`240px` on 1366px, slide-over drawer on 360px) with grouped navigation (`Dashboard`, `Berita`, `Pengumuman`, `Perangkat Ajar`, `Program Studi`, `Fasilitas`, `Pengaturan Profil`, `Manajemen Pengguna`) and logged-in user role pill (`Admin` / `Editor`). Main area displays 4 KPI stat cards (Total Perangkat Ajar, Total Unduhan, Total Berita, Total Program Studi) and a clean table of *"5 Perangkat Ajar Terpopuler"*.
-> 2. **Manajemen Perangkat Ajar (CRUD Table & Form):** Top header with title *"Kelola Perangkat Ajar"* and primary button *"+ Tambah Perangkat Ajar"*. Filter bar (search + status `Semua / Published / Draft`). Clean responsive table (horizontally scrollable wrapper or stacked cards on 360px) showing Title & Course, Study Program, File Type & Size, Download Count, Status badge, and Action buttons (`Edit`, `Hapus`). Include a clean form view showing text inputs, select dropdowns, and a clear drag-and-drop file upload box stating *"Format: PDF, DOCX, PPTX, ZIP (Maks. 10 MB)"*.
+> 2. **Manajemen Perangkat Ajar (CRUD Table & Form):** Top header with title *"Kelola Perangkat Ajar"* and primary button *"+ Tambah Perangkat Ajar"*. Filter bar (search + status `Semua / Published / Draft`). Clean responsive table (horizontally scrollable wrapper or stacked cards on 360px) showing Title & Course, Study Program, File Type & Size, Download Count, Status badge, and Action buttons (`Edit`, `Hapus`). Include a clean form view showing text inputs, select dropdowns, and a clear drag-and-drop file upload box stating *"Format: PDF, DOCX, PPTX, ZIP (Maks. 4 MB)"*.
 
 ---
 

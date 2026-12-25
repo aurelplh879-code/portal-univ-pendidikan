@@ -44,7 +44,7 @@ Setiap berkas di `database/migrations/`, `app/Models/`, dan `app/Http/Controller
 * Lindungi rute mutasi dengan `@csrf`, metode HTTP semantik (`PUT`/`PATCH`/`DELETE`), dan `$fillable` eksplisit di setiap Model.
 
 ## 5. Aturan Modul Khusus (`teaching_materials`) & Storage
-* **Validasi Upload Server-Side:** Gunakan Form Request khusus (`StoreTeachingMaterialRequest`, `UpdateTeachingMaterialRequest`). Izinkan hanya ekstensi/MIME dokumen ajar (`pdf,docx,pptx,zip`) dengan batas ukuran jelas (`max:10240` / 10 MB).
+* **Validasi Upload Server-Side:** Gunakan Form Request khusus (`StoreTeachingMaterialRequest`, `UpdateTeachingMaterialRequest`). Izinkan hanya ekstensi/MIME dokumen ajar (`pdf,docx,pptx,zip`) dengan batas ukuran jelas (`max:4096` / 4 MB, menyesuaikan limit body Vercel Functions).
 * **Abstraksi Storage:** Selalu gunakan `Storage::disk(config('filesystems.uploads_disk', 'public'))` (jangan gunakan `move_uploaded_file` atau path `public_path()` langsung) agar perpindahan dari disk lokal ke Supabase Storage cukup lewat variabel `.env`.
 * **Endpoint Unduh Publik (`/perangkat-ajar/{teachingMaterial:slug}/download`):**
   * Hanya izinkan pengunduhan jika `status === 'published'`; jika `draft`, kembalikan `404`.

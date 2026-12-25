@@ -14,7 +14,7 @@ class StoreTeachingMaterialRequest extends \Illuminate\Foundation\Http\FormReque
     public function rules(): array
     {
         return array_merge($this->materialRules(), [
-            'file' => ['required', 'file', 'mimes:pdf,docx,pptx,zip', 'max:10240'],
+            'file' => ['required', 'file', 'mimes:pdf,docx,pptx,zip', 'max:4096'],
         ]);
     }
 }

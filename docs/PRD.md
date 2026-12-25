@@ -51,7 +51,7 @@ Seluruh rute admin dilindungi autentikasi Laravel (`auth`) dan validasi sisi ser
 * **CRUD Berita (`/admin/news`):** Tambah, ubah, hapus, unggah gambar sampul, generate slug unik otomatis, atur status (`draft`/`published`), paginasi.
 * **CRUD Pengumuman (`/admin/announcements`):** Tambah, ubah, hapus, slug unik, tanggal berlaku, status publikasi, dan penanda prioritas (`is_pinned`).
 * **CRUD Modul Khusus — Repositori Perangkat Ajar (`/admin/teaching-materials`):**
-  * Tambah, ubah, hapus perangkat ajar dengan validasi ketat file (format diizinkan: `pdf, docx, pptx, zip`, maksimal 10 MB).
+  * Tambah, ubah, hapus perangkat ajar dengan validasi ketat file (format diizinkan: `pdf, docx, pptx, zip`, maksimal 4 MB).
   * Pilih Program Studi, isi mata kuliah, penyusun, jenis perangkat ajar, tahun akademik, deskripsi, dan status (`draft`/`published`).
   * Generate slug unik otomatis dan simpan metadata file (`file_path`, `file_name`, `file_mime`, `file_size`).
   * Menghapus file lama dari Storage saat berkas diganti atau data dihapus.

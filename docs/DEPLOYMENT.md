@@ -70,6 +70,13 @@ Opsional di `vercel.json`/Project Settings: pilih region function terdekat Supab
 
 ## 4. Migrasi & data awal
 
+Template siap-import untuk dashboard Vercel ada di `.env.vercel.example`.
+Salin ke `.env.production` (sudah di-gitignore), isi semua `REPLACE_WITH_*`,
+lalu Vercel Dashboard → Project → Settings → Environment Variables → Import `.env`.
+Jangan commit file berisi kredensial asli.
+
+Jalankan dari lokal/CI dengan env database Supabase (port `5432` untuk migrasi):
+
 Jalankan dari lokal/CI dengan env database Supabase (port `5432` untuk migrasi):
 
 ```bash
@@ -95,7 +102,7 @@ Jangan jalankan `DatabaseSeeder` di produksi karena berisi akun demo dan passwor
 
 ## 6. Batasan penting
 
-- **Request body Vercel Functions maksimal 4,5 MB**, sedangkan validasi file saat ini `max:10240` (10 MB) sesuai `AGENTS.md`. File > ±4 MB akan ditolak platform sebelum Laravel. Pilih sebelum produksi: turunkan batas validasi ke ±4 MB, atau ubah ke direct upload Supabase (signed URL).
+- **Request body Vercel Functions maksimal 4,5 MB**, sedangkan validasi file sudah diturunkan ke `max:4096` (4 MB) dan `api/php.ini` membatasi `upload_max_filesize=4M` / `post_max_size=5M`. File > 4 MB ditolak validasi Laravel; body > 4,5 MB ditolak platform Vercel sebelum mencapai Laravel.
 - Filesystem Vercel read-only. Semua upload wajib ke Supabase (`UPLOADS_DISK=s3`); `storage:link` dan disk lokal tidak dipakai di produksi.
 - Tidak ada queue worker persisten di Vercel; gunakan `QUEUE_CONNECTION=sync` atau cron eksternal.
 - `config:cache`/`route:cache` di runtime tidak bisa menulis ke project; jika ingin cache, arahkan path cache ke `/tmp` atau prebuild di CI dengan env yang sama.

@@ -127,7 +127,7 @@
             <section class="flex flex-col gap-4 rounded-xl border border-border bg-surface p-5 sm:p-6">
                 <div class="flex flex-col gap-1">
                     <h2 class="font-title text-base font-semibold text-primary sm:text-lg">Berkas Perangkat Ajar</h2>
-                    <p class="text-sm text-on-surface-subtle">Format: PDF, DOCX, PPTX, ZIP (Maks. 10 MB). {{ $isEdit ? 'Kosongkan jika tidak mengganti berkas.' : '' }}</p>
+                    <p class="text-sm text-on-surface-subtle">Format: PDF, DOCX, PPTX, ZIP (Maks. 4 MB). {{ $isEdit ? 'Kosongkan jika tidak mengganti berkas.' : '' }}</p>
                 </div>
 
                 @if ($isEdit && $material->file_name)
@@ -148,7 +148,7 @@
                             <span class="material-symbols-outlined text-[24px]" aria-hidden="true">upload_file</span>
                         </span>
                         <span class="text-sm font-semibold text-primary">Seret dan lepas berkas di sini atau klik untuk memilih</span>
-                        <span class="text-xs text-on-surface-subtle">Format: PDF, DOCX, PPTX, ZIP (Maks. 10 MB)</span>
+                        <span class="text-xs text-on-surface-subtle">Format: PDF, DOCX, PPTX, ZIP (Maks. 4 MB)</span>
                         <span class="text-xs font-medium text-secondary" x-show="fileName" x-text="'Berkas dipilih: ' + fileName" x-cloak></span>
                         <input id="file" x-ref="fileInput" type="file" name="file" accept=".pdf,.docx,.pptx,.zip"
                             class="sr-only" @required(! $isEdit)

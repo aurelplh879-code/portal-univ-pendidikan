@@ -14,7 +14,7 @@ class UpdateTeachingMaterialRequest extends \Illuminate\Foundation\Http\FormRequ
     public function rules(): array
     {
         return array_merge($this->materialRules(), [
-            'file' => ['nullable', 'file', 'mimes:pdf,docx,pptx,zip', 'max:10240'],
+            'file' => ['nullable', 'file', 'mimes:pdf,docx,pptx,zip', 'max:4096'],
         ]);
     }
 }

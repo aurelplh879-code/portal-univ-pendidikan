@@ -128,6 +128,22 @@ class TeachingMaterialCrudTest extends TestCase
         $this->assertDatabaseCount('teaching_materials', 0);
     }
 
+    public function test_file_size_limit_rejects_files_over_4_mb(): void
+    {
+        $editor = User::factory()->editor()->create();
+        $this->actingAs($editor);
+
+        $tooBig = UploadedFile::fake()->create('besar.pdf', 4200, 'application/pdf');
+        $this->post('/admin/teaching-materials', $this->payload(['file' => $tooBig]))
+            ->assertSessionHasErrors('file');
+        $this->assertDatabaseCount('teaching_materials', 0);
+
+        $allowed = UploadedFile::fake()->create('pas.pdf', 3994, 'application/pdf');
+        $this->post('/admin/teaching-materials', $this->payload(['file' => $allowed]))
+            ->assertRedirect(route('admin.teaching-materials.index'));
+        $this->assertDatabaseCount('teaching_materials', 1);
+    }
+
     public function test_material_index_is_paginated_and_searchable(): void
     {
         $editor = User::factory()->editor()->create();
